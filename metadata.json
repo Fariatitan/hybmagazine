@@ -1,0 +1,6 @@
+{
+  "name": "Fólio — Leitor Editorial de PDF",
+  "description": "Leitor interativo de PDF que simula páginas físicas reais com movimento tátil de virar folhas, som de papel, lupa editorial, marcadores de fita e ambientes de leitura.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

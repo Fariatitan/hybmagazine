@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+}
+
+/* Fix StPageFlip library typo (.sft__wrapper -> .stf__wrapper) and crisp rendering */
+.folio-flip-mount,
+.stf__parent {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stf__wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.stf__block {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  perspective: 2400px;
+}
+
+.stf__item {
+  display: none;
+  position: absolute;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Realistic book page spine shading for left and right facing pages */
+.folio-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #191817;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.folio-page > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.folio-page-light {
+  background-color: #f7f4ee;
+}
+
+.folio-page.--left::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.34) 0%,
+    rgba(0, 0, 0, 0.14) 3.5%,
+    rgba(255, 255, 255, 0.05) 7%,
+    rgba(0, 0, 0, 0) 14%,
+    rgba(0, 0, 0, 0) 96%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+.folio-page.--right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.36) 0%,
+    rgba(0, 0, 0, 0.16) 3.5%,
+    rgba(255, 255, 255, 0.06) 7%,
+    rgba(0, 0, 0, 0) 14%,
+    rgba(0, 0, 0, 0) 96%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+/* Subtle paper fiber grain overlay when paper texture is enabled */
+.folio-paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Realistic stacked page edges on the left and right outer sides of the book */
+.folio-page-stack-left {
+  background: repeating-linear-gradient(
+    to right,
+    #d6cfc2 0px,
+    #d6cfc2 1px,
+    #b8b0a1 1px,
+    #b8b0a1 2px
+  );
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.35), -4px 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.folio-page-stack-right {
+  background: repeating-linear-gradient(
+    to left,
+    #d6cfc2 0px,
+    #d6cfc2 1px,
+    #b8b0a1 1px,
+    #b8b0a1 2px
+  );
+  box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.35), 4px 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* Custom slim scrollbars for side drawers */
+.folio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.folio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.folio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(160, 150, 138, 0.28);
+  border-radius: 3px;
+}
+
+.folio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 150, 138, 0.46);
+}
+
+/* Silk bookmark ribbon notch */
+.folio-ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
